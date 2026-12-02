@@ -1,0 +1,10 @@
+# Real scan output and its config hold colleagues' names: never publish them.
+data/company.json
+scan/config.json
+
+.DS_Store
+.vercel
+node_modules
+
+# Local tool settings
+.claude

@@ -1,0 +1,14 @@
+{
+  "timeZone": "Europe/London",
+  "projects": [],
+  "mergeSameName": true,
+  "aliases": {
+    "ada@company.example": ["ada.old@company.example", "12345+ada@users.noreply.github.com"]
+  },
+  "teams": {
+    "Payments": ["ada@company.example", "Grace Hopper"],
+    "Platform": ["linus@company.example"]
+  },
+  "exclude": ["svc-deploy", "release-bot"],
+  "optOut": ["someone@company.example"]
+}

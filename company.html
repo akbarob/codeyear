@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Codeyear — company year in code</title>
+  <meta name="theme-color" content="#120E0B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,900&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main id="company" class="company">
+  <p id="sample-banner" class="banner" hidden>Sample data from an invented company. Run the scan to see your own.</p>
+
+  <header>
+    <p class="eyebrow"><span id="org"></span> · <span id="year"></span> · Year in code</p>
+    <h1>What we built <em>together.</em></h1>
+    <div id="totals" class="totals"></div>
+  </header>
+
+  <section>
+    <h2>Teams</h2>
+    <div id="teams" class="teams"></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Awards</h2>
+      <div class="topn" role="group" aria-label="How many to show">
+        <button data-n="10">Top 10</button><button data-n="20" class="on">Top 20</button><button data-n="50">Top 50</button>
+      </div>
+    </div>
+    <div id="cats" class="cats" role="tablist"></div>
+    <p id="cat-blurb" class="blurb"></p>
+    <ol id="ranks" class="ranks"></ol>
+  </section>
+
+  <section class="find">
+    <h2>Find your year</h2>
+    <p class="blurb">Search your name to play your own recap and get your card.</p>
+    <input id="search" type="search" placeholder="Start typing your name" autocomplete="off" spellcheck="false">
+    <div id="results" class="results"></div>
+  </section>
+
+  <footer>
+    <h3>What this measures</h3>
+    <p>Commit and pull-request metadata from Azure DevOps: who, when, which repository, and how many files changed. It never reads the contents of any file. Commits are counted on each repository's default branch.</p>
+    <p>These are fun facts for a year-end celebration. Counts say nothing about the size, difficulty or value of anyone's work, and this page is not an input to performance reviews. Anyone can ask to be left off the lists.</p>
+    <p><a href="index.html">Personal recap with your own token →</a></p>
+  </footer>
+</main>
+
+<main id="story" class="story" hidden></main>
+
+<script type="module" src="js/company.js"></script>
+</body>
+</html>

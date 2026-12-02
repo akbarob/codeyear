@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Codeyear — your year in code, GitHub and Azure DevOps together</title>
+  <meta name="theme-color" content="#120E0B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,900&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Setup -->
+<main id="setup" class="setup">
+  <header>
+    <p class="eyebrow">Codeyear</p>
+    <h1>Your whole year in code.<br><em>Not just the GitHub half.</em></h1>
+    <p class="intro">Work on Azure DevOps never shows up in a GitHub recap. Connect either or both and get one story for the year.</p>
+  </header>
+
+  <form id="form" autocomplete="off" novalidate>
+    <div class="sources">
+      <fieldset class="source github">
+        <legend><i></i>GitHub</legend>
+        <label>Username
+          <input name="ghUser" placeholder="octocat" spellcheck="false" autocapitalize="off">
+        </label>
+        <label><span>Access token <span class="opt">optional</span></span>
+          <input name="ghToken" type="password" placeholder="ghp_…" spellcheck="false">
+        </label>
+        <p class="help">A username alone covers public activity. Add a token (scopes <code>read:user</code> and <code>repo</code>) to include private repos and the commit and pull-request breakdown.</p>
+      </fieldset>
+
+      <fieldset class="source azure">
+        <legend><i></i>Azure DevOps</legend>
+        <label>Organization
+          <input name="azOrg" placeholder="contoso or dev.azure.com/contoso" spellcheck="false" autocapitalize="off">
+        </label>
+        <label>Personal access token
+          <input name="azPat" type="password" placeholder="Paste a PAT" spellcheck="false">
+        </label>
+        <p class="help">Create one under User settings → Personal access tokens with <code>Code (Read)</code> and <code>Project and Team (Read)</code>.</p>
+        <details>
+          <summary>Narrow it down</summary>
+          <label><span>Commit author names or emails <span class="opt">comma-separated</span></span>
+            <input name="azAuthors" placeholder="Defaults to your account name and email" spellcheck="false">
+          </label>
+          <label><span>Only these projects <span class="opt">comma-separated</span></span>
+            <input name="azProjects" placeholder="Defaults to every project you can see" spellcheck="false">
+          </label>
+        </details>
+      </fieldset>
+    </div>
+
+    <p id="form-error" class="error" role="alert" hidden></p>
+
+    <div class="go">
+      <label class="year">Year <select name="year"></select></label>
+      <label class="check"><input type="checkbox" name="remember"> Remember tokens on this device</label>
+      <button class="btn primary" type="submit">Show my year</button>
+      <button class="btn" type="button" id="demo">Try sample data</button>
+    </div>
+    <p class="privacy">Runs entirely in your browser. Tokens are sent only to github.com and dev.azure.com, and are not stored unless you tick the box.</p>
+    <p class="privacy"><a href="company.html">Company awards page →</a></p>
+  </form>
+</main>
+
+<!-- Loading -->
+<main id="loading" class="loading" hidden>
+  <p class="eyebrow">Adding it all up</p>
+  <ul id="log"></ul>
+  <div class="prep">
+    <h2>While we count, <em>pick your tone.</em></h2>
+    <div class="seg" id="load-tone"><button data-v="hype">Hype me</button><button data-v="roast">Roast me</button></div>
+    <p class="blurb" id="load-tone-msg"></p>
+  </div>
+  <div id="notes" hidden>
+    <h2>A few things to know</h2>
+    <ul id="notes-list"></ul>
+    <div class="go">
+      <button class="btn primary" id="notes-go">Show my year</button>
+      <button class="btn" id="notes-back">Back</button>
+    </div>
+  </div>
+</main>
+
+<!-- Story -->
+<main id="story" class="story" hidden></main>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
